@@ -5,6 +5,10 @@ from routes.review import router as review_router
 from routes import dashboard
 from routes import state_dashboard
 from routes.migration_workflow import router as migration_workflow_router
+from routes import anomaly_analysis
+from routes import polling_station
+from routes import ero_dashboard
+
 
 app = FastAPI()
 from fastapi.middleware.cors import CORSMiddleware
@@ -26,6 +30,9 @@ app.include_router(review_router, prefix="/review", tags=["Review"])
 app.include_router(dashboard.router)
 app.include_router(state_dashboard.router)
 app.include_router(migration_workflow_router)
+app.include_router(anomaly_analysis.router)
+app.include_router(polling_station.router)
+app.include_router(ero_dashboard.router)
 
 @app.get("/")
 def root():

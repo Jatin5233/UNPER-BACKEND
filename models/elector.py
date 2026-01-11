@@ -3,6 +3,7 @@ from sqlalchemy.dialects.postgresql import UUID
 from database import Base
 import uuid
 from datetime import datetime
+from sqlalchemy.orm import relationship
 
 class Elector(Base):
     __tablename__ = "elector"
@@ -15,3 +16,4 @@ class Elector(Base):
     elector_status = Column(String(30))
     created_at = Column(DateTime, default=datetime.utcnow)
     updated_at = Column(DateTime)
+    personal_details = relationship("ElectorPersonalDetails", back_populates="elector", uselist=False)
